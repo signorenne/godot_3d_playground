@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://dg55r8wnkk0cm"]
+
+[ext_resource type="PackedScene" uid="uid://dq6jinljrpqi7" path="res://src/actors/player/player.tscn" id="1_6mfjt"]
+[ext_resource type="PackedScene" uid="uid://ccb2bix60qo1h" path="res://src/objects/terrain.tscn" id="2_tifxm"]
+[ext_resource type="PackedScene" uid="uid://3ui8b3lkrtap" path="res://src/objects/platform.tscn" id="3_q50db"]
+[ext_resource type="PackedScene" uid="uid://dyvgup35u1mm" path="res://src/objects/tunnel.tscn" id="4_pgypk"]
+[ext_resource type="PackedScene" uid="uid://babqkelw4nure" path="res://src/camera/camera_rig.tscn" id="5_80q53"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jmf47"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_2oh53"]
+sky_material = SubResource("ProceduralSkyMaterial_jmf47")
+
+[sub_resource type="Environment" id="Environment_753w4"]
+background_mode = 2
+sky = SubResource("Sky_2oh53")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="main" type="Node3D"]
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_6mfjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75869, 0.92636)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_753w4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="terrain" parent="." instance=ExtResource("2_tifxm")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0.5, 0)
+
+[node name="platform" parent="." instance=ExtResource("3_q50db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6)
+
+[node name="platform2" parent="." instance=ExtResource("3_q50db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4, -6)
+
+[node name="platform3" parent="." instance=ExtResource("3_q50db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 1)
+
+[node name="platform4" parent="." instance=ExtResource("3_q50db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8, 1)
+
+[node name="tunnel" parent="." instance=ExtResource("4_pgypk")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 6, 1)
+
+[node name="camera_rig" parent="." node_paths=PackedStringArray("actor", "camera") instance=ExtResource("5_80q53")]
+actor = NodePath("../CharacterBody3D")
+camera = NodePath("camera")
+
+[node name="camera" type="Camera3D" parent="camera_rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 14, 11)

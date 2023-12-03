@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://babqkelw4nure"]
+
+[ext_resource type="Script" path="res://src/camera/camera_rig.gd" id="1_uya4h"]
+
+[node name="camera_rig" type="Node3D"]
+script = ExtResource("1_uya4h")
+
+[node name="position" type="MeshInstance3D" parent="."]
