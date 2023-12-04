@@ -1,6 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://dq6jinljrpqi7"]
+[gd_scene load_steps=10 format=3 uid="uid://dq6jinljrpqi7"]
 
 [ext_resource type="Script" path="res://src/actors/player/player.gd" id="1_txecb"]
+[ext_resource type="PackedScene" uid="uid://046cbrhx4jqe" path="res://src/state_machine/state_machine.tscn" id="2_1guwx"]
+[ext_resource type="Script" path="res://src/actors/player/states/player_state_idle.gd" id="3_7wytk"]
+[ext_resource type="Script" path="res://src/actors/player/states/player_state_walk.gd" id="4_aye5l"]
+[ext_resource type="Script" path="res://src/actors/player/states/player_state_fall.gd" id="5_labuu"]
+[ext_resource type="Script" path="res://src/actors/player/states/player_state_jump.gd" id="5_vj8ev"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4brnn"]
 height = 1.75
@@ -11,15 +16,33 @@ points = PackedVector3Array(-0.246339, -0.44075, -0.427895, 0.0654327, 0.471577,
 [sub_resource type="BoxMesh" id="BoxMesh_ibhs7"]
 size = Vector3(0.1, 0.1, 1)
 
-[node name="CharacterBody3D" type="CharacterBody3D"]
+[node name="player" type="CharacterBody3D" node_paths=PackedStringArray("movement_state_machine")]
 script = ExtResource("1_txecb")
+movement_state_machine = NodePath("movement_state_machine")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="model" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_4brnn")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="collider" type="CollisionShape3D" parent="."]
 shape = SubResource("ConvexPolygonShape3D_q6ihp")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+[node name="direction" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.463615, 0.300903)
 mesh = SubResource("BoxMesh_ibhs7")
+
+[node name="movement_state_machine" parent="." node_paths=PackedStringArray("starting_state") instance=ExtResource("2_1guwx")]
+starting_state = NodePath("idle")
+
+[node name="idle" type="Node" parent="movement_state_machine"]
+script = ExtResource("3_7wytk")
+
+[node name="walk" type="Node" parent="movement_state_machine"]
+script = ExtResource("4_aye5l")
+
+[node name="fall" type="Node" parent="movement_state_machine"]
+script = ExtResource("5_labuu")
+
+[node name="jump" type="Node" parent="movement_state_machine"]
+script = ExtResource("5_vj8ev")
+
+[node name="Node" type="Node" parent="."]
