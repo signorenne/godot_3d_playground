@@ -25,6 +25,9 @@ class_name Actor extends CharacterBody3D
 	jump_time_to_descent
 )
 
+var animation_player: AnimationPlayer = null
+var rotation_direction: float
+
 func handle_movement() -> void:
 	push_warning(
 		"Function handle_movement of ", format.quote(self.name),
@@ -78,6 +81,12 @@ func handle_gravity_velocity(
 	)
 	return
 
+func handle_rotation(delta: float) -> void:
+	if Vector2(velocity.z, velocity.x).length() > 0:
+		rotation_direction = Vector2(velocity.z, velocity.x).angle()
+	rotation.y = lerp_angle(rotation.y, rotation_direction, delta * 10)
+	return
+
 func handle_jump_velocity() -> void:
 	push_warning(
 		"Function handle_jump_velocity of ", format.quote(self.name),
@@ -87,3 +96,10 @@ func handle_jump_velocity() -> void:
 
 func set_velocity_to_zero() -> void:
 	velocity = Vector3.ZERO
+
+func handle_effects() -> void:
+	push_warning(
+		"Function handle_effects of ", format.quote(self.name),
+		" has not been implemented. Returning false"
+	)
+	return

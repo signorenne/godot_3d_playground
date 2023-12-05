@@ -11,7 +11,7 @@ extends Node3D
 func _ready():
 	assert(actor != null)
 
-func _process(delta):
+func _physics_process(delta):
 	position = lerp(position, actor.position, delta * 10.0)
 	position.x = clampf(position.x, -stage_width/2, stage_width/2)
 	position.z = clampf(position.z, -stage_depth/2, stage_depth/2)

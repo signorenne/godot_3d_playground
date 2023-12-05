@@ -31,10 +31,14 @@ func process_physics(delta: float) -> void:
 	
 	var move: Vector3 = actor.get_movement_direction()
 	actor.handle_ground_velocity(move, delta)
+	
+	actor.handle_effects()
+	
 	actor.handle_movement()
+	actor.handle_rotation(delta)
 	
 	if actor.is_on_floor():
 		if move == Vector3.ZERO:
-			transition_to_state.call("idle")
+			transition_to_state.call("Idle")
 		else:
-			transition_to_state.call("walk")
+			transition_to_state.call("Walk")

@@ -19,9 +19,9 @@ func exit() -> void:
 # Pass through functions for the state_machine to call.
 func unhandled_input(event: InputEvent) -> void:
 	if actor.wants_to_jump() and actor.is_on_floor():
-		transition_to_state.call("jump")
+		transition_to_state.call("Jump")
 	if actor.get_movement_direction():
-		transition_to_state.call("walk")
+		transition_to_state.call("Walk")
 
 # @brief Pass through function
 # Pass through functions for the state_machine to call.
@@ -33,5 +33,9 @@ func process(delta: float) -> void:
 func process_physics(delta: float) -> void:
 	actor.handle_gravity_velocity(delta)
 	if not actor.is_on_floor():
-		return transition_to_state.call("fall")
+		return transition_to_state.call("Fall")
+		
+	actor.handle_effects()
+	
 	actor.handle_movement()
+	actor.handle_rotation(delta)

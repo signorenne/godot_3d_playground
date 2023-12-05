@@ -29,9 +29,13 @@ func process(delta: float) -> void:
 func process_physics(delta: float) -> void:
 	actor.handle_gravity_velocity(delta)
 	if actor.wants_to_jump() and actor.is_on_floor():
-		transition_to_state.call("jump")
+		transition_to_state.call("Jump")
 	var move: Vector3 = actor.get_movement_direction()
 	if move == Vector3.ZERO:
-		transition_to_state.call("idle")
+		transition_to_state.call("Idle")
 	actor.handle_ground_velocity(move, delta)
+	
+	actor.handle_effects()
+	
 	actor.handle_movement()
+	actor.handle_rotation(delta)

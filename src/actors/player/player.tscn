@@ -1,48 +1,36 @@
-[gd_scene load_steps=10 format=3 uid="uid://dq6jinljrpqi7"]
+[gd_scene load_steps=9 format=3 uid="uid://dq6jinljrpqi7"]
 
 [ext_resource type="Script" path="res://src/actors/player/player.gd" id="1_txecb"]
 [ext_resource type="PackedScene" uid="uid://046cbrhx4jqe" path="res://src/state_machine/state_machine.tscn" id="2_1guwx"]
+[ext_resource type="PackedScene" uid="uid://bxgcy1ji4u6jo" path="res://src/actors/player/character.tscn" id="2_iivcf"]
 [ext_resource type="Script" path="res://src/actors/player/states/player_state_idle.gd" id="3_7wytk"]
 [ext_resource type="Script" path="res://src/actors/player/states/player_state_walk.gd" id="4_aye5l"]
 [ext_resource type="Script" path="res://src/actors/player/states/player_state_fall.gd" id="5_labuu"]
 [ext_resource type="Script" path="res://src/actors/player/states/player_state_jump.gd" id="5_vj8ev"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_4brnn"]
-height = 1.75
+[sub_resource type="SphereShape3D" id="SphereShape3D_rivth"]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q6ihp"]
-points = PackedVector3Array(-0.246339, -0.44075, -0.427895, 0.0654327, 0.471577, 0.484813, -0.0654408, 0.471578, 0.484815, 0.0396503, 0.76778, -0.304509, 0.458688, -0.550393, 0.0917177, -0.429692, -0.494625, 0.2213, -0.458691, 0.550387, -0.0917167, 0.427916, 0.440764, -0.246318, 0.0918807, -0.683076, 0.38099, 0.143859, -0.627982, -0.405693, 0.401026, 0.491408, 0.271593, -0.0654405, 0.471576, -0.484812, -0.119992, -0.853826, -0.0666921, 0.066633, 0.853822, 0.120045, -0.405391, 0.522961, 0.248491, -0.458595, -0.471639, -0.170295, 0.117078, -0.416413, 0.48176, -0.246343, -0.440757, 0.427902, 0.322512, -0.438579, -0.374189, -0.374166, 0.438641, -0.322541, 0.251672, -0.795019, -0.0927486, 0.458688, 0.550393, -0.0917177, 0.194563, 0.440932, -0.45401, 0.322517, -0.438586, 0.374194, -0.251767, 0.794985, 0.0927446, 0.0654327, -0.471577, -0.484813, 0.481734, -0.416551, -0.117132, -0.276609, -0.764282, 0.144926, -0.225088, 0.741417, -0.251627, -0.249056, -0.707753, -0.275239, -0.481737, 0.416465, 0.117154, 0.481747, 0.416399, 0.117135)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ibhs7"]
-size = Vector3(0.1, 0.1, 1)
-
-[node name="player" type="CharacterBody3D" node_paths=PackedStringArray("movement_state_machine")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("movement_state_machine")]
 script = ExtResource("1_txecb")
-movement_state_machine = NodePath("movement_state_machine")
+movement_state_machine = NodePath("MovementStateMachine")
 
-[node name="model" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_4brnn")
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.508013, 0)
+shape = SubResource("SphereShape3D_rivth")
 
-[node name="collider" type="CollisionShape3D" parent="."]
-shape = SubResource("ConvexPolygonShape3D_q6ihp")
+[node name="Character" parent="." instance=ExtResource("2_iivcf")]
 
-[node name="direction" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.463615, 0.300903)
-mesh = SubResource("BoxMesh_ibhs7")
+[node name="MovementStateMachine" parent="." node_paths=PackedStringArray("starting_state") instance=ExtResource("2_1guwx")]
+starting_state = NodePath("Idle")
 
-[node name="movement_state_machine" parent="." node_paths=PackedStringArray("starting_state") instance=ExtResource("2_1guwx")]
-starting_state = NodePath("idle")
-
-[node name="idle" type="Node" parent="movement_state_machine"]
+[node name="Idle" type="Node" parent="MovementStateMachine"]
 script = ExtResource("3_7wytk")
 
-[node name="walk" type="Node" parent="movement_state_machine"]
+[node name="Walk" type="Node" parent="MovementStateMachine"]
 script = ExtResource("4_aye5l")
 
-[node name="fall" type="Node" parent="movement_state_machine"]
+[node name="Fall" type="Node" parent="MovementStateMachine"]
 script = ExtResource("5_labuu")
 
-[node name="jump" type="Node" parent="movement_state_machine"]
+[node name="Jump" type="Node" parent="MovementStateMachine"]
 script = ExtResource("5_vj8ev")
-
-[node name="Node" type="Node" parent="."]

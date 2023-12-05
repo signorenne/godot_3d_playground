@@ -5,6 +5,7 @@ class_name Player extends Actor
 
 func _ready() -> void:
 	assert(movement_state_machine)
+	animation_player = $Character/AnimationPlayer
 	movement_state_machine.init(self)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -29,10 +30,7 @@ func get_movement_direction() -> Vector3:
 		"gameplay_movement_forward", 
 		"gameplay_movement_backwards"
 	)
-	var direction: Vector3 = (
-		transform.basis * Vector3(input_dir.x, 0, input_dir.y)
-	).normalized()
-	return direction
+	return Vector3(input_dir.x, 0, input_dir.y)
 
 # Return a boolean indicating if the character wants to jump
 func wants_to_jump() -> bool:
@@ -59,3 +57,14 @@ func handle_gravity_velocity(
 
 func handle_jump_velocity() -> void:
 	velocity.y = jump_velocity
+
+func handle_effects() -> void:
+	if is_on_floor():
+		if abs(velocity.x) > 1 or abs(velocity.z) > 1:
+			animation_player.play("walk", 0.5)
+			#particles_trail.emitting = true
+			#sound_footsteps.stream_paused = false
+		else:
+			animation_player.play("idle", 0.5)
+	else:
+		animation_player.play("jump", 0.5)
