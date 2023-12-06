@@ -1,36 +1,53 @@
-[gd_scene load_steps=9 format=3 uid="uid://dq6jinljrpqi7"]
+[gd_scene load_steps=10 format=3 uid="uid://crgyie6xrngtr"]
 
-[ext_resource type="Script" path="res://src/actors/player/player.gd" id="1_txecb"]
-[ext_resource type="PackedScene" uid="uid://046cbrhx4jqe" path="res://src/state_machine/state_machine.tscn" id="2_1guwx"]
-[ext_resource type="PackedScene" uid="uid://bxgcy1ji4u6jo" path="res://src/actors/player/character.tscn" id="2_iivcf"]
-[ext_resource type="Script" path="res://src/actors/player/states/player_state_idle.gd" id="3_7wytk"]
-[ext_resource type="Script" path="res://src/actors/player/states/player_state_walk.gd" id="4_aye5l"]
-[ext_resource type="Script" path="res://src/actors/player/states/player_state_fall.gd" id="5_labuu"]
-[ext_resource type="Script" path="res://src/actors/player/states/player_state_jump.gd" id="5_vj8ev"]
+[ext_resource type="Script" path="res://src/actors/player/player.gd" id="1_0vf4o"]
+[ext_resource type="PackedScene" uid="uid://xy8rvnjp22n5" path="res://src/assets/models/character.glb" id="2_0ykm6"]
+[ext_resource type="Script" path="res://src/actors/player/player_state_machine.gd" id="3_3ksio"]
+[ext_resource type="Script" path="res://src/actors/player/states/player_idle_state.gd" id="4_u8fl6"]
+[ext_resource type="Script" path="res://src/actors/player/states/player_walk_state.gd" id="5_cbw4f"]
+[ext_resource type="Script" path="res://src/actors/player/states/player_jump_state.gd" id="6_rfv6s"]
+[ext_resource type="Script" path="res://src/actors/player/states/player_fall_state.gd" id="7_673s5"]
+[ext_resource type="Script" path="res://src/managers/timers_manager.gd" id="8_s07rt"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_rivth"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_8n4w6"]
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("movement_state_machine")]
-script = ExtResource("1_txecb")
-movement_state_machine = NodePath("MovementStateMachine")
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("movement_state_machine", "timersManager", "model")]
+script = ExtResource("1_0vf4o")
+movement_state_machine = NodePath("MovementSM")
+timersManager = NodePath("TimersManager")
+model = NodePath("Character")
+
+[node name="Character" parent="." instance=ExtResource("2_0ykm6")]
 
 [node name="Collider" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.508013, 0)
-shape = SubResource("SphereShape3D_rivth")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.491803, 0)
+shape = SubResource("SphereShape3D_8n4w6")
 
-[node name="Character" parent="." instance=ExtResource("2_iivcf")]
+[node name="MovementSM" type="Node" parent="." node_paths=PackedStringArray("_startingState")]
+script = ExtResource("3_3ksio")
+_startingState = NodePath("Idle")
 
-[node name="MovementStateMachine" parent="." node_paths=PackedStringArray("starting_state") instance=ExtResource("2_1guwx")]
-starting_state = NodePath("Idle")
+[node name="Idle" type="Node" parent="MovementSM"]
+script = ExtResource("4_u8fl6")
 
-[node name="Idle" type="Node" parent="MovementStateMachine"]
-script = ExtResource("3_7wytk")
+[node name="Walk" type="Node" parent="MovementSM"]
+script = ExtResource("5_cbw4f")
 
-[node name="Walk" type="Node" parent="MovementStateMachine"]
-script = ExtResource("4_aye5l")
+[node name="Jump" type="Node" parent="MovementSM"]
+script = ExtResource("6_rfv6s")
 
-[node name="Fall" type="Node" parent="MovementStateMachine"]
-script = ExtResource("5_labuu")
+[node name="Fall" type="Node" parent="MovementSM"]
+script = ExtResource("7_673s5")
 
-[node name="Jump" type="Node" parent="MovementStateMachine"]
-script = ExtResource("5_vj8ev")
+[node name="TimersManager" type="Node" parent="."]
+script = ExtResource("8_s07rt")
+
+[node name="JumpCoyote" type="Timer" parent="TimersManager"]
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpBuffering" type="Timer" parent="TimersManager"]
+process_callback = 0
+wait_time = 0.05
+one_shot = true

@@ -1,11 +1,15 @@
-class_name Player extends Actor
+class_name Player extends TActor
 
-@export_group("State Machine")
-@export var movement_state_machine: StateMachine
+@export_group("Properties")
+@export var movement_state_machine: PlayerSM
+@export var timersManager: TimersManager = null ###< timers manager
+@export var viewPoint: Node3D = null ###< player view point
 
 func _ready() -> void:
+	assert(timersManager)
 	assert(movement_state_machine)
-	animation_player = $Character/AnimationPlayer
+	assert(viewPoint)
+	initAnimationPlayer()
 	movement_state_machine.init(self)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -19,52 +23,43 @@ func _process(delta: float) -> void:
 
 ###############################################################################
 
-func handle_movement() -> void:
+# @brief Move the actor
+# Actor movement function
+func move() -> void:
 	move_and_slide()
 
-# Return the desired direction of movement for the character
-func get_movement_direction() -> Vector3:
-	var input_dir: Vector2 = Input.get_vector(
+# @brief Retrieves actor movement direction
+func getMovementDirection() -> Vector3:
+	var input_dir_2d: Vector2 = Input.get_vector(
 		"gameplay_movement_left", 
 		"gameplay_movement_right", 
 		"gameplay_movement_forward", 
 		"gameplay_movement_backwards"
 	)
-	return Vector3(input_dir.x, 0, input_dir.y)
+	var input_dir_3d: Vector3 = Vector3(input_dir_2d.x, 0, input_dir_2d.y)
+	return input_dir_3d.rotated(Vector3.UP, viewPoint.rotation.y).normalized()
 
-# Return a boolean indicating if the character wants to jump
-func wants_to_jump() -> bool:
+func isRequestingToJump() -> bool:
 	return Input.is_action_just_pressed("gameplay_action_jump")
-	
-func is_falling() -> bool:
-	return velocity.y < 0
 
-func handle_ground_velocity(
-	movement_direction: Vector3, 
-	delta: float
-) -> void:
-	if movement_direction:
-		velocity.x = movement_direction.x * movement_speed * delta
-		velocity.z = movement_direction.z * movement_speed * delta
-	else:
-		velocity.x = move_toward(velocity.x, 0, movement_speed)
-		velocity.z = move_toward(velocity.z, 0, movement_speed)
-
-func handle_gravity_velocity(
-	delta: float
-) -> void:
-	velocity.y -= get_gravity() * delta
-
-func handle_jump_velocity() -> void:
-	velocity.y = jump_velocity
-
-func handle_effects() -> void:
+func applyEffects() -> void:
 	if is_on_floor():
 		if abs(velocity.x) > 1 or abs(velocity.z) > 1:
-			animation_player.play("walk", 0.5)
+			animationPlayer.play("walk", 0.5)
 			#particles_trail.emitting = true
 			#sound_footsteps.stream_paused = false
 		else:
-			animation_player.play("idle", 0.5)
+			animationPlayer.play("idle", 0.5)
 	else:
-		animation_player.play("jump", 0.5)
+		animationPlayer.play("jump", 0.5)
+
+func applyGroundVelocity(
+	movementDirection: Vector3, 
+	delta: float
+) -> void:
+	if movementDirection:
+		velocity.x = movementDirection.x * movementSpeed * delta
+		velocity.z = movementDirection.z * movementSpeed * delta
+	else:
+		velocity.x = move_toward(velocity.x, 0, movementSpeed)
+		velocity.z = move_toward(velocity.z, 0, movementSpeed)

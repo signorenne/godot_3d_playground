@@ -1,78 +1,64 @@
 class_name StateMachine extends Node
 
 @export_group("Properties")
-@export var starting_state: State
+@export var _startingState: State ###< starting state
 
-var states: Dictionary 
-var current_state: State
+var _sTable: Dictionary ###< states available for a transition
+var _currentState: State ###< current state
 
-func insert_state(key: String, value: State) -> void:
-	states[key] = value
+func _ready():
+	assert(_startingState)
 
-# @brief State machine initialization
-# Initialize the state machine by giving each child state a reference to the
-# parameters and enter the defined starting_state.
-# @param actor to control
-# @param movement_function of how to handle the physics movement
-# @pre starting_state != null
-# @post current_state == starting_state
-func init(actor: Actor) -> void:
-	assert(actor)
-	assert(starting_state)
+# @brief Add state to _sTable dictionary
+# Insert a state in the _sTable, making the state available to a transition.
+# @param state to be added to _sTable
+# @pre new_state != null
+# @post states.is_empty() == false
+# @see transition_to_state function
+func addStateByName(state: State) -> void:
+	assert(state)
+	_sTable[state.name] = state
 
-	for child in get_children():
-		var state: State = child as State
-		assert(state)
-		state.actor = actor
-		state.transition_to_state = Callable(self, "transition_to_state")
-		insert_state(child.name, state)
-	
-	# Initialize to the default state
-	current_state = starting_state
-	current_state.enter()
-	print_debug(
-		"State machine ", format.quote(self.name),
-		" initialized correctly by ", format.quote(owner.name), "."
-	)
-
-# @brief Transitioning to the new state
+# @brief Transitioning to the new state by name
 # Change to the new state by first calling any exit logic on the current state.
-# @param key of the state to transitioning to
+# @param name of the state to transitioning to
+# @pre _currentState != null
 # @pre new_state != null
 # @post current_state == new_state
-func transition_to_state(key: String) -> void:
-	assert(key)
-	var new_state: State = states.get(key)
-	if not new_state:
+func transitToState(name: String) -> void:
+	assert(_currentState)
+	assert(name)
+	var newState: State = _sTable.get(name)
+	if not newState:
 		push_error(
-			"State machine ", format.quote(self.name),
-			" can't find state with name ", format.quote(key), "."
+			"State machine ", Format.quote(self.name),
+			" can't find state with name ", Format.quote(name), "."
 		)
 		return
-	if new_state == current_state:
+	if newState == _currentState:
 		push_warning(
-			"State machine ", format.quote(self.name),
-			" is already in state", format.quote(key), "."
+			"State machine ", Format.quote(self.name),
+			" is already in state", Format.quote(name), "."
 		)
 		return
-	current_state.exit()
-	current_state = new_state
-	current_state.enter()
+	_currentState.exit()
+	_currentState = newState
+	_currentState.enter()
 
 # @brief Pass through (_unhandled_input) function
 # Pass through functions for the actor to call.
 # @param event input to be handled
 func unhandled_input(event: InputEvent) -> void:
-	current_state.unhandled_input(event)
+	_currentState.unhandled_input(event)
 
 # @brief Pass through (_process) function
 # Pass through functions for the actor to call.
 # @param delta amount of time elapsed during one frame
 func process(delta: float) -> void:
-	current_state.process(delta)
+	_currentState.process(delta)
 
 # @brief Pass through (_process_physics) function
 # Pass through functions for the actor to call.
 # @param delta amount of time elapsed during one frame
 func process_physics(delta: float) -> void:
-	current_state.process_physics(delta)
+	_currentState.process_physics(delta)

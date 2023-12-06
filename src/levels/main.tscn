@@ -1,59 +1,53 @@
-[gd_scene load_steps=9 format=3 uid="uid://dg55r8wnkk0cm"]
+[gd_scene load_steps=8 format=3 uid="uid://cebwhe813qviq"]
 
-[ext_resource type="PackedScene" uid="uid://dq6jinljrpqi7" path="res://src/actors/player/player.tscn" id="1_6mfjt"]
-[ext_resource type="PackedScene" uid="uid://ccb2bix60qo1h" path="res://src/objects/terrain.tscn" id="2_tifxm"]
-[ext_resource type="PackedScene" uid="uid://3ui8b3lkrtap" path="res://src/objects/platform.tscn" id="3_q50db"]
-[ext_resource type="PackedScene" uid="uid://dyvgup35u1mm" path="res://src/objects/tunnel.tscn" id="4_pgypk"]
-[ext_resource type="PackedScene" uid="uid://babqkelw4nure" path="res://src/camera/camera_rig.tscn" id="5_80q53"]
+[ext_resource type="PackedScene" uid="uid://crgyie6xrngtr" path="res://src/actors/player/player.tscn" id="1_tpkhc"]
+[ext_resource type="PackedScene" uid="uid://3ui8b3lkrtap" path="res://src/objects/platform.tscn" id="2_vf4st"]
+[ext_resource type="PackedScene" uid="uid://dyvgup35u1mm" path="res://src/objects/tunnel.tscn" id="3_kyjpe"]
+[ext_resource type="Script" path="res://src/camera/view.gd" id="4_kntjr"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jmf47"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xnn28"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
 ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
 
-[sub_resource type="Sky" id="Sky_2oh53"]
-sky_material = SubResource("ProceduralSkyMaterial_jmf47")
+[sub_resource type="Sky" id="Sky_vfe1y"]
+sky_material = SubResource("ProceduralSkyMaterial_xnn28")
 
-[sub_resource type="Environment" id="Environment_753w4"]
+[sub_resource type="Environment" id="Environment_6r020"]
 background_mode = 2
-sky = SubResource("Sky_2oh53")
+sky = SubResource("Sky_vfe1y")
 tonemap_mode = 2
 glow_enabled = true
 
 [node name="Main" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_753w4")
+environment = SubResource("Environment_6r020")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Terrain" parent="." instance=ExtResource("2_tifxm")]
-transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0.5, 0)
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(50, 0.1, 50)
 
-[node name="Platform" parent="." instance=ExtResource("3_q50db")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6)
+[node name="Player" parent="." node_paths=PackedStringArray("viewPoint") instance=ExtResource("1_tpkhc")]
+viewPoint = NodePath("../ViewPoint")
 
-[node name="Platform2" parent="." instance=ExtResource("3_q50db")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4, -6)
+[node name="platform" parent="." instance=ExtResource("2_vf4st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, 0)
 
-[node name="Platform3" parent="." instance=ExtResource("3_q50db")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 1)
+[node name="platform3" parent="." instance=ExtResource("2_vf4st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5, -6)
 
-[node name="Platform4" parent="." instance=ExtResource("3_q50db")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8, 1)
+[node name="platform2" parent="." instance=ExtResource("2_vf4st")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6, -3)
 
-[node name="Tunnel" parent="." instance=ExtResource("4_pgypk")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 6, 1)
+[node name="tunnel" parent="." instance=ExtResource("3_kyjpe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5, 0)
 
-[node name="Player" parent="." instance=ExtResource("1_6mfjt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
+[node name="ViewPoint" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("4_kntjr")
+target = NodePath("../Player")
 
-[node name="camera_rig" parent="." node_paths=PackedStringArray("actor", "camera") instance=ExtResource("5_80q53")]
-actor = NodePath("../Player")
-camera = NodePath("camera")
-
-[node name="camera" type="Camera3D" parent="camera_rig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.04104, 13.6717)
-current = true
-fov = 50.0
+[node name="Camera3D" type="Camera3D" parent="ViewPoint"]

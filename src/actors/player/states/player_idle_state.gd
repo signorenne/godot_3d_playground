@@ -1,4 +1,4 @@
-class_name PlayerStateWalk extends State
+class_name PlayerStateIdle extends PlayerState
 
 # @brief Entering this state
 # Function called when state_machine has left an old state, and is entering
@@ -6,6 +6,7 @@ class_name PlayerStateWalk extends State
 # @see transit_to in state_machine.gd
 func enter() -> void:
 	super()
+	player.resetVelocity()
 
 # @brief Exiting this state
 # Function called when state_machine is leaving this state 
@@ -17,7 +18,10 @@ func exit() -> void:
 # @brief Pass through function
 # Pass through functions for the state_machine to call.
 func unhandled_input(event: InputEvent) -> void:
-	return
+	if player.isRequestingToJump() and player.is_on_floor():
+		transitToState.call("Jump")
+	if player.getMovementDirection():
+		transitToState.call("Walk")
 
 # @brief Pass through function
 # Pass through functions for the state_machine to call.
@@ -27,15 +31,13 @@ func process(delta: float) -> void:
 # @brief Pass through function
 # Pass through functions for the state_machine to call.
 func process_physics(delta: float) -> void:
-	actor.handle_gravity_velocity(delta)
-	if actor.wants_to_jump() and actor.is_on_floor():
-		transition_to_state.call("Jump")
-	var move: Vector3 = actor.get_movement_direction()
-	if move == Vector3.ZERO:
-		transition_to_state.call("Idle")
-	actor.handle_ground_velocity(move, delta)
+	player.applyGravitationalForce(delta)
 	
-	actor.handle_effects()
+	if not player.is_on_floor():
+		return transitToState.call("Fall")
+
+	player.applyEffects()
 	
-	actor.handle_movement()
-	actor.handle_rotation(delta)
+	player.move()
+	
+	player.applyRotation(delta)

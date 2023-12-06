@@ -4,102 +4,74 @@ class_name Actor extends CharacterBody3D
 ### Class variables
 
 @export_group("Properties")
-@export var movement_speed: float = 500
-@export var movement_friction: float = 0.5
-@export var jump_height: float = 4
-@export var jump_time_to_peak: float = 0.3
-@export var jump_time_to_descent: float = 0.3
+@export var movementSpeed: float = 500 ###< movement speed 
+@export var model: Node3D = null ###< actor model
 
-@onready var jump_velocity : float = math.calculate_jump_velocity(
-	jump_height, 
-	jump_time_to_peak
-)
+var rotationDirection: float = 0.0 ###< actor front face direction
+var animationPlayer: AnimationPlayer = null ###< actor animation player
 
-@onready var jump_gravity : float = math.calculate_jump_gravity(
-	jump_height,
-	jump_time_to_peak
-)
+##### USeful
 
-@onready var fall_gravity : float = math.calculate_fall_gravity(
-	jump_height,
-	jump_time_to_descent
-)
+func isVelocityOnXAxisPositive() -> bool:
+	return velocity.x > 0.0
 
-var animation_player: AnimationPlayer = null
-var rotation_direction: float
+func isVelocityOnXAxisNegative() -> bool:
+	return not isVelocityOnXAxisPositive()
 
-func handle_movement() -> void:
+func isVelocityOnYAxisPositive() -> bool:
+	return velocity.y > 0.0
+
+func isVelocityOnYAxisNegative() -> bool:
+	return not isVelocityOnYAxisPositive()
+
+func isVelocityOnZAxisPositive() -> bool:
+	return velocity.z > 0.0
+
+func isVelocityOnZAxisNegative() -> bool:
+	return not isVelocityOnZAxisPositive()
+
+########## DEFINED
+
+# @brief Initialize the animation player
+# Initialize the animation player nested down an imported model
+# @pre model != null and model.get_children()[1] is AnimationPlayer
+# @post animationPlayer != null
+func initAnimationPlayer() -> void:
+	assert(model)
+	var ap: AnimationPlayer = model.get_children()[1] as AnimationPlayer 
+	assert(ap)
+	animationPlayer = ap
+
+func resetVelocity() -> void:
+	velocity = Vector3.ZERO
+
+# @brief Apply rotation
+# Apply rotation to make actor facing the desired point
+func applyRotation(delta: float) -> void:
 	push_warning(
-		"Function handle_movement of ", format.quote(self.name),
+		"Function applyRotation of ", Format.quote(self.name),
 		" has not been implemented."
 	)
-	return
 
-# @brief 
-func get_gravity() -> float:
-	return jump_gravity if velocity.y > 0.0 else fall_gravity
-
-# Return the desired direction of movement for the character
-func get_movement_direction() -> Vector3:
+# @brief Move the actor
+# Actor movement function
+func move() -> void:
 	push_warning(
-		"Function get_movement_direction of ", format.quote(self.name),
+		"Function move of ", Format.quote(self.name),
+		" has not been implemented."
+	)
+
+# @brief Retrieves actor movement direction
+func getMovementDirection() -> Vector3:
+	push_warning(
+		"Function getMovementDirection of ", Format.quote(self.name),
 		" has not been implemented. Returning Vector3.ZERO"
 	)
 	return Vector3.ZERO
 
-# Return a boolean indicating if the character wants to jump
-func wants_to_jump() -> bool:
-	push_warning(
-		"Function wants_to_jump of ", format.quote(self.name),
-		" has not been implemented. Returning false"
-	)
-	return false
 
-func is_falling() -> bool:
+func applyEffects() -> void:
 	push_warning(
-		"Function is_falling of ", format.quote(self.name),
-		" has not been implemented. Returning false"
-	)
-	return false
-
-func handle_ground_velocity(
-	movement_direction: Vector3, 
-	delta: float
-) -> void:
-	push_warning(
-		"Function get_ground_velocity of ", format.quote(self.name),
+		"Function applyEffects of ", Format.quote(self.name),
 		" has not been implemented."
 	)
-	return
-
-func handle_gravity_velocity(
-	delta: float
-) -> void:
-	push_warning(
-		"Function get_vertical_velocity of ", format.quote(self.name),
-		" has not been implemented."
-	)
-	return
-
-func handle_rotation(delta: float) -> void:
-	if Vector2(velocity.z, velocity.x).length() > 0:
-		rotation_direction = Vector2(velocity.z, velocity.x).angle()
-	rotation.y = lerp_angle(rotation.y, rotation_direction, delta * 10)
-	return
-
-func handle_jump_velocity() -> void:
-	push_warning(
-		"Function handle_jump_velocity of ", format.quote(self.name),
-		" has not been implemented. Returning false"
-	)
-	return
-
-func set_velocity_to_zero() -> void:
-	velocity = Vector3.ZERO
-
-func handle_effects() -> void:
-	push_warning(
-		"Function handle_effects of ", format.quote(self.name),
-		" has not been implemented. Returning false"
-	)
-	return
