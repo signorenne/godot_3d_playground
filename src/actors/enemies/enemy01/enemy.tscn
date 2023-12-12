@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://er3v6udk862r"]
+
+[ext_resource type="Script" path="res://src/actors/enemies/enemy01/enemy.gd" id="1_rpd1f"]
+[ext_resource type="PackedScene" uid="uid://xy8rvnjp22n5" path="res://assets/models/character.glb" id="2_oilga"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_701xb"]
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_rpd1f")
+
+[node name="Character" parent="." instance=ExtResource("2_oilga")]
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.494515, 0)
+shape = SubResource("SphereShape3D_701xb")
+
+[node name="NA3D" type="NavigationAgent3D" parent="."]
+debug_enabled = true

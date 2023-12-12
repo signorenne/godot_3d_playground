@@ -6,20 +6,41 @@ class_name TActor extends Actor
 @export var jumpTimeToDescent: float = 0.3 ###< jump time to descent
 
 @onready var jumpVelocity : float = (
-	Math.cJumpVelocity(jumpHeight, jumpTimeToPeak)
+	cJumpVelocity(jumpHeight, jumpTimeToPeak)
 ) ###< jump velocity
 @onready var jumpGravity : float = (
-	Math.cJumpGravity(jumpHeight, jumpTimeToPeak)
+	cJumpGravity(jumpHeight, jumpTimeToPeak)
 ) ###< gravity affecting actor when jumping
 @onready var fallGravity : float = (
-	Math.cFallGravity(jumpHeight, jumpTimeToDescent)
+	cFallGravity(jumpHeight, jumpTimeToDescent)
 ) ###< gravity affecting actor when falling
+
+# @brief Calculates the jump velocity
+# This calculates the rate and direction of an actor jump action
+# @return jump_velocity
+func cJumpVelocity(height: float, time_to_peak: float) -> float:
+	return 2.0 * height / time_to_peak
+
+# @brief Calculates gravity affecting jumps
+# This calculates the gravity to be used when an actor is jumping
+# @return jump_gravity
+func cJumpGravity(height: float, time_to_peak: float) -> float:
+	return 2.0 * height / pow(time_to_peak, 2)
+
+# @brief Calculates gravity affecting falls
+# This calculates the gravity to be used when an actor is falling
+# @return fall_gravity
+func cFallGravity(height: float, time_to_descent: float) -> float:
+	return 2.0 * height / pow(time_to_descent, 2)
 
 func isOnFloor() -> bool:
 	return is_on_floor()
 
 func getGravitationalForce() -> float:
-	return jumpGravity if velocity.y > 0.0 else fallGravity
+	return jumpGravity if velocity.y > 0 else fallGravity
+
+func getMovementFriction() -> float:
+	return 1.0 if isOnFloor() else 0.5
 
 func applyGravitationalForce(delta: float) -> void:
 	velocity.y -= getGravitationalForce() * delta
@@ -30,20 +51,15 @@ func applyRotation(delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, rotationDirection, delta * 10)
 
 func isRequestingToJump() -> bool:
-	push_warning(
-		"Function isRequestingToJump of ", Format.quote(self.name),
-		" has not been implemented. Returning false"
-	)
 	return false
 
-func applyGroundVelocity(
+func applyHorizontalVelocity(
 	movementDirection: Vector3, 
 	delta: float
 ) -> void:
-	push_warning(
-		"Function func processGroundVelocity of ", Format.quote(self.name),
-		" has not been implemented."
-	)
+	return
+	#var what: String = "Function '%s' of '%s' has not been implemented."
+	#push_warning(what % ["applyHorizontalVelocity", self.name])
 
-func jump() -> void:
-	velocity.y = jumpVelocity
+func jump(multiplier: float = 1.0) -> void:
+	velocity.y = jumpVelocity * multiplier

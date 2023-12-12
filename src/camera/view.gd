@@ -17,6 +17,7 @@ var zoom: int = 10
 var camera: Camera3D = null
 
 func _ready():
+	assert(get_child_count() == 1)
 	camera = get_child(0) as Camera3D
 	assert(camera)
 	cameraRotation = rotation_degrees # Initial rotation
@@ -38,8 +39,8 @@ func handle_input(delta):
 	
 	var input := Vector3.ZERO
 	
-	input.y = Input.get_axis("camera_left", "camera_right")
-	input.x = Input.get_axis("camera_up", "camera_down")
+	input.y = Input.get_axis("camera_right", "camera_left")
+	input.x = Input.get_axis("camera_down", "camera_up")
 	
 	cameraRotation += input.limit_length(1.0) * rotationSpeed * delta
 	cameraRotation.x = clamp(cameraRotation.x, -80, -10)
