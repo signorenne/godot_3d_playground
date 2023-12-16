@@ -5,8 +5,10 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_701xb"]
 
-[node name="CharacterBody3D" type="CharacterBody3D"]
+[node name="Enemy01" type="CharacterBody3D" node_paths=PackedStringArray("model")]
 script = ExtResource("1_rpd1f")
+movementSpeed = 350.0
+model = NodePath("Character")
 
 [node name="Character" parent="." instance=ExtResource("2_oilga")]
 
@@ -15,4 +17,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.494515, 0)
 shape = SubResource("SphereShape3D_701xb")
 
 [node name="NA3D" type="NavigationAgent3D" parent="."]
+target_desired_distance = 2.0
+radius = 1.0
 debug_enabled = true

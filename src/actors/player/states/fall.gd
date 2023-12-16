@@ -1,4 +1,4 @@
-class_name PlayerStateFall extends PlayerState
+class_name PSFall extends PlayerState
 
 var _tJCWaitTime: float
 var _tJCCurrent: float = 0.0
@@ -37,7 +37,7 @@ func processInput(manager: StateManager, event: InputEvent) -> void:
 	if _player.isRequestingToJump():
 		_tJBIsStopped = false    
 		if not _tJCIsStopped:
-			return manager.transitTo(PlayerStateJump.new(_player))
+			return manager.transitTo(PSJump.new(_player))
 
 func processPhysics(manager: StateManager,delta: float) -> void:
 	processTimers(delta)
@@ -49,10 +49,10 @@ func processPhysics(manager: StateManager,delta: float) -> void:
 	_player.applyRotation(delta)
 	
 	if _player.isOnFloor() and not _tJBIsStopped:
-		return manager.transitTo(PlayerStateJump.new(_player))
+		return manager.transitTo(PSJump.new(_player))
 	
 	if _player.isOnFloor():
 		if direction == Vector3.ZERO:
-			return manager.transitTo(PlayerStateIdle.new(_player))
+			return manager.transitTo(PSIdle.new(_player))
 		else:
-			return manager.transitTo(PlayerStateWalk.new(_player))
+			return manager.transitTo(PSWalk.new(_player))

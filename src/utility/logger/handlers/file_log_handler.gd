@@ -4,11 +4,13 @@ var _file: FileAccess = null
 
 func _init(
 	formatter: LogFormatter,
-	fileDir: String = "res://logs/"
+	logsDir: String = "logs"
 ) -> void:
 	super(formatter)
+	var dirPath: String = "res://%s/" % logsDir
+	DirAccess.make_dir_absolute(dirPath)
 	var dt: String = Time.get_datetime_string_from_system()
-	var filePath: String = fileDir + dt + ".log"
+	var filePath: String = dirPath + dt + ".log"
 	_file = FileAccess.open(filePath, FileAccess.WRITE)
 	assert(_file)
 

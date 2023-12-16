@@ -1,11 +1,11 @@
-class_name PlayerStateWalk extends PlayerState
+class_name PSWalk extends PlayerState
 
 func enter(manager: StateManager) -> void:
 	notifyChangeOfStatus("Walk")
 
 func processInput( manager: StateManager, event: InputEvent) -> void:
 	if _player.isRequestingToJump() and _player.isOnFloor():
-		return manager.transitTo(PlayerStateJump.new(_player))
+		return manager.transitTo(PSJump.new(_player))
 
 func processPhysics(manager: StateManager, delta: float) -> void:
 	_player.applyGravitationalForce(delta)
@@ -17,6 +17,6 @@ func processPhysics(manager: StateManager, delta: float) -> void:
 	
 	if _player.isOnFloor():
 		if direction == Vector3.ZERO:
-			manager.transitTo(PlayerStateIdle.new(_player))
+			manager.transitTo(PSIdle.new(_player))
 	else:
-		return manager.transitTo(PlayerStateFall.new(_player))
+		return manager.transitTo(PSFall.new(_player))

@@ -15,5 +15,4 @@ func _physics_process(delta) -> void:
 	_fps.set_text(str(Engine.get_frames_per_second()))
 
 func onPlayerStatusChangedSignal(what : String) -> void:
-	Logger.logDebug("CIAO")
 	_playerState.set_text(what)

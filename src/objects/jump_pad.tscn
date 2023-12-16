@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://3bseueuvi7ao"]
+
+[ext_resource type="Script" path="res://src/objects/jump_pad.gd" id="1_vqaj2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5g2a7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_udrek"]
+
+[sub_resource type="TextMesh" id="TextMesh_pq65x"]
+text = "This is a jump Pad"
+font_size = 30
+
+[node name="JumpPad" type="Node3D"]
+script = ExtResource("1_vqaj2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5g2a7")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 4096
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_udrek")
+
+[node name="Text" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0596, 0)
+mesh = SubResource("TextMesh_pq65x")

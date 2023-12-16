@@ -28,28 +28,28 @@ func log(message: String, tag: String, level: LogRecord.Level) -> void:
 
 func logDebug(
 	message: String, 
-	tag: String = "Generic",
+	tag: String = "Main",
 	level: LogRecord.Level = LogRecord.Level.Debug
 ) -> void:
 	self.log(message, tag, level)
 
 func logInfo(
 	message: String, 
-	tag: String = "Generic",
+	tag: String = "Main",
 	level: LogRecord.Level = LogRecord.Level.Info
 ) -> void:
 	self.log(message, tag, level)
 
 func logWarning(
 	message: String, 
-	tag: String = "Generic",
+	tag: String = "Main",
 	level: LogRecord.Level = LogRecord.Level.Warning
 ) -> void:
 	self.log(message, tag, level)
 
 func logError(
 	message: String, 
-	tag: String = "Generic",
+	tag: String = "Main",
 	level: LogRecord.Level = LogRecord.Level.Error
 ) -> void:
 	self.log(message, tag, level)

@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://bfv4iukm1xn0x"]
+
+[ext_resource type="Script" path="res://src/objects/falling_stone.gd" id="1_5kahy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vcj1n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ftlxc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44c0m"]
+
+[sub_resource type="TextMesh" id="TextMesh_amnsk"]
+text = "This is a falling stone"
+font_size = 30
+
+[node name="FallingStone" type="Node3D"]
+script = ExtResource("1_5kahy")
+
+[node name="PlayerDetector" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 10, 0, 0, 0, 1, 0, -4.5, 0)
+
+[node name="Area3D" type="Area3D" parent="PlayerDetector"]
+collision_layer = 65536
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetector/Area3D"]
+shape = SubResource("BoxShape3D_vcj1n")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+sleeping = true
+lock_rotation = true
+freeze = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("BoxMesh_ftlxc")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("BoxShape3D_44c0m")
+
+[node name="Text" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("TextMesh_amnsk")

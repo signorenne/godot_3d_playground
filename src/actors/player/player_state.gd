@@ -5,7 +5,7 @@ var _player: Player ###< player reference
 ## @brief Constructor
 ## Initialize the PlayerState.
 ## @param player reference
-func _init(player: Player):
+func _init(player: Player) -> void:
 	assert(player)
 	_player = player
 

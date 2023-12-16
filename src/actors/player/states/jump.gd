@@ -1,4 +1,4 @@
-class_name PlayerStateJump extends PlayerState
+class_name PSJump extends PlayerState
 
 func enter(manager: StateManager) -> void:
 	notifyChangeOfStatus("Jump")
@@ -12,4 +12,4 @@ func processPhysics(manager: StateManager, delta: float) -> void:
 	_player.applyEffects()
 	
 	if not _player.isVelocityOnYAxisNegative():
-		return manager.transitTo(PlayerStateFall.new(_player))
+		return manager.transitTo(PSFall.new(_player))

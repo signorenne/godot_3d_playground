@@ -11,7 +11,7 @@ var _perfectJumpsCounter: int = 0
 func _ready() -> void:
 	super()
 	assert(_viewPoint)
-	stateManager = StateManager.new(PlayerStateIdle.new(self))
+	stateManager = StateManager.new(PSIdle.new(self))
 
 func _input(event: InputEvent) -> void:
 	stateManager.processInput(event)
@@ -21,6 +21,12 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	stateManager.processPhysics(delta)
+	for i in get_slide_collision_count():
+		var c = get_slide_collision(i)
+		#if c.get_collider() is RigidBody3D:
+			#var x: RigidBody3D = c.get_collider()
+			#x.apply_central_impulse(-c.get_normal() * 30.0)
+
 
 ###############################################################################
 
@@ -31,7 +37,7 @@ func resetPerfectJumps() -> void:
 	_perfectJumpsCounter = 0
 
 func canDoSuperJump() -> bool:
-	if _perfectJumpsCounter == 2:
+	if _perfectJumpsCounter == 3:
 		print("YESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS")
 		resetPerfectJumps()
 		return true

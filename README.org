@@ -1,0 +1,3 @@
+#+title: Godot 3D Playground
+
+A simple godot project in which i implement various mechanics and try out new things.
